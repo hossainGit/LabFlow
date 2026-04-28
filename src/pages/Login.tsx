@@ -1,6 +1,6 @@
+import { useAppStore } from '../store/AppStore';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
 import { mockUsers } from '../data/mockData';
 import { design } from '../styles/design';
 
@@ -8,7 +8,7 @@ export const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const { login } = useAuth();
+  const { login } = useAppStore();
   const navigate = useNavigate();
 
   const handleLogin = (e: React.FormEvent) => {
